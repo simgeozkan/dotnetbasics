@@ -1,0 +1,20 @@
+@model Course
+
+@if (@Model.IsActive)
+{
+
+    <div class="col mb-3">
+        <div class="card">
+            <img src="~/img/@Model.Image" class="card-img-card" alt="" width="300px">
+            <div class="card-body">
+                <h5 class="card-title">
+                    @Model.Title
+                    <br>
+                    <br>
+                    <p><a asp-controller="Course" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-secondary ">Details</a></p>
+                    
+                </h5>
+            </div>
+        </div>
+    </div>
+}

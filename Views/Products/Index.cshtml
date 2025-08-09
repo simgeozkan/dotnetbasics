@@ -1,0 +1,31 @@
+@model List<Products>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Products</h1>
+
+    <a class="btn btn-outline-danger" asp-controller="Products" asp-action="List">
+        Products List
+    </a>
+</div>
+
+<div class="row">
+    @foreach (var product in Model)
+    {
+        if (product.IsHome)
+        {
+            <div class="col-md-4 col-sm-6 mb-4 d-flex ">
+                <div class="card shadow-sm w-100 product-card hover-shadow transition p-3 pt-0">
+                    <img src="~/img/@product.Image" class="card-img-top" alt="@product.Title" style=" " />
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Title</h5>
+                        <p class="card-text text-muted">@product.Price ₺</p>
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id"
+                           class="btn btn-sm btn-secondary px-3 py-1">
+                            Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

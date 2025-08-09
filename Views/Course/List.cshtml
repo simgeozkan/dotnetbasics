@@ -1,0 +1,16 @@
+@model List<Course>
+
+<div class="row">
+    
+
+   
+    @foreach (Course course in Model)
+    {
+        if (course.IsActive)
+        {<div class="col-md-3">
+             @await Html.PartialAsync("_CourseCard",course) </div>
+        }
+    }
+</div>
+
+

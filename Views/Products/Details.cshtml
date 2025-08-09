@@ -1,0 +1,28 @@
+@model Products
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-5">
+                        <img src="@Url.Content("~/img/" + Model.Image)" class="img-fluid rounded-start" alt="@Model.Title">
+                    </div>
+                    <div class="col-md-7 p-4">
+                        <h2>@Model.Title</h2>
+                        <h4 class="text-muted">Price: @Model.Price ₺</h4>
+
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Satışta</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Satışta Değil</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
